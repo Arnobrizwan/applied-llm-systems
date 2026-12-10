@@ -108,14 +108,17 @@ offline, no key. Full report: [docs/benchmarks/qwen2.5-3b.md](docs/benchmarks/qw
 
 | Project 01, 15 gold questions + 8 out-of-corpus | qwen2.5:3b | + 1 citation retry |
 | :--- | ---: | ---: |
-| Answer cites the gold document | 15/15 | 15/15 |
+| Answer contains the exact gold fact | 11/15 (73%) | 11/15 (73%) |
+| Gold questions the model declined | 2/15 | 2/15 |
+| Answered questions that cite the gold document | 13/13 | 13/13 |
 | Model's own answer kept, with valid citations | 6/15 | **12/15** |
 | Uncited answer replaced by a cited extract | 7/15 | 1/15 |
-| Citation markers that resolve to a real chunk | 13/13 | 13/13 |
 | Out-of-corpus questions refused | 8/8 | 8/8 |
 
 Project 02: all 20 support tickets produced schema-valid JSON on the first
-attempt, with and without Ollama's constrained decoding.
+attempt, with and without Ollama's constrained decoding. Because nothing failed,
+this run did not exercise the repair and re-prompt paths; project 02's own demo
+measures those with injected faults.
 
 What the real model found that EchoLLM could not:
 

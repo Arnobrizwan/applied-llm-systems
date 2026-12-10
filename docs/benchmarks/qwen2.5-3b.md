@@ -10,8 +10,8 @@ The rest of this repo is measured with EchoLLM, a deterministic stand-in. This p
 
 | Metric | EchoLLM | qwen2.5:3b | qwen2.5:3b + 1 citation retry |
 | :--- | ---: | ---: | ---: |
-| Answer contains the gold fact | 47% | 73% | 73% |
-| Answer cites the gold document | 87% | 100% | 100% |
+| Answer contains the exact gold fact | 7/15 (47%) | 11/15 (73%) | 11/15 (73%) |
+| Answered questions that cite the gold document | 13/15 | 13/13 | 13/13 |
 | Model's own answer kept, with valid citations | 12/15 | 6/15 | 12/15 |
 | Uncited answer replaced by a cited extract | 3/15 | 7/15 | 1/15 |
 | Citation markers that resolve to a real chunk | 27/27 | 13/13 | 13/13 |
@@ -47,5 +47,6 @@ What the real model exposed:
 - One small model (3B parameters, 4-bit) on one laptop. A larger model would score differently; the point is that the pipelines, validators and gates work unchanged.
 - 15 gold questions and 20 tickets are small samples. Treat the percentages as a smoke test, not a leaderboard result.
 - Gold-fact matching is a substring check, so a correct paraphrase can count as a miss.
+- Every ticket was valid on the first attempt, so this run did not exercise the repair and re-prompt paths of project 02. Those are measured with injected faults in that project's own demo.
 - Temperature is 0, but local inference is not guaranteed to be bit-for-bit deterministic, so a re-run can differ slightly.
 - Latency was measured on a laptop doing other work at the same time. It shows the order of magnitude, not a performance result.

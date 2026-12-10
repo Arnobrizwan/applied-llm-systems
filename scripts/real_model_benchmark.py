@@ -199,6 +199,9 @@ def report(results) -> str:
         r = run["gold_reasons"]
         return r.get("answered", 0) + r.get("answered_with_stripped_citations", 0) + r.get("answered_after_citation_retry", 0)
 
+    def answered(g):
+        return g["n"] - round(g["refusal_rate"] * g["n"])
+
     def row(label, fn):
         return f"| {label} | {fn(echo, g_e)} | {fn(real, g_r)} | {fn(retry, g_t)} |"
 
@@ -220,8 +223,8 @@ def report(results) -> str:
         "",
         f"| Metric | EchoLLM | {m} | {m} + 1 citation retry |",
         "| :--- | ---: | ---: | ---: |",
-        row("Answer contains the gold fact", lambda r, g: pct(round(g["grounded_answer_rate"] * g["n"]), g["n"])),
-        row("Answer cites the gold document", lambda r, g: pct(g["cited_doc_precision"], 1)),
+        row("Answer contains the exact gold fact", lambda r, g: f"{round(g['grounded_answer_rate'] * g['n'])}/{g['n']} ({pct(round(g['grounded_answer_rate'] * g['n']), g['n'])})"),
+        row("Answered questions that cite the gold document", lambda r, g: f"{round(g['cited_doc_precision'] * answered(g))}/{answered(g)}"),
         row("Model's own answer kept, with valid citations", lambda r, g: f"{own(r)}/{g['n']}"),
         row("Uncited answer replaced by a cited extract", lambda r, g: f"{r['gold_reasons'].get('extractive_fallback', 0)}/{g['n']}"),
         row("Citation markers that resolve to a real chunk", lambda r, g: f"{g['citations_emitted'] - g['citations_invalid']}/{g['citations_emitted']}"),
@@ -269,6 +272,9 @@ def report(results) -> str:
         "- 15 gold questions and 20 tickets are small samples. Treat the percentages as "
         "a smoke test, not a leaderboard result.",
         "- Gold-fact matching is a substring check, so a correct paraphrase can count as a miss.",
+        "- Every ticket was valid on the first attempt, so this run did not exercise the repair "
+        "and re-prompt paths of project 02. Those are measured with injected faults in that "
+        "project's own demo.",
         "- Temperature is 0, but local inference is not guaranteed to be bit-for-bit "
         "deterministic, so a re-run can differ slightly.",
         "- Latency was measured on a laptop doing other work at the same time. It shows the "
@@ -285,7 +291,19 @@ def report(results) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--model", default="qwen2.5:3b")
+    parser.add_argument("--render-only", action="store_true", help="rebuild the report from the saved JSON")
     args = parser.parse_args()
+    slug = args.model.replace(":", "-").replace("/", "-")
+    json_path = os.path.join(OUT_DIR, f"{slug}.json")
+    if args.render_only:
+        with open(json_path) as fh:
+            saved = json.load(fh)
+        saved["json_path"] = json_path
+        md = report(saved)
+        with open(os.path.join(OUT_DIR, f"{slug}.md"), "w") as fh:
+            fh.write(md)
+        print(md)
+        return
 
     real = OllamaLLM(model=args.model, timeout=300.0)
     real.complete([{"role": "user", "content": "Reply with the word ok."}])  # warm up, fail fast
@@ -306,8 +324,6 @@ def main() -> None:
         },
     }
     os.makedirs(OUT_DIR, exist_ok=True)
-    slug = args.model.replace(":", "-").replace("/", "-")
-    json_path = os.path.join(OUT_DIR, f"{slug}.json")
     results["json_path"] = json_path
     with open(json_path, "w") as fh:
         json.dump({k: v for k, v in results.items() if k != "json_path"}, fh, indent=2)
