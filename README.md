@@ -1,6 +1,8 @@
 # Applied LLM Systems
 
-Fifteen production-shaped systems an AI engineer is actually asked to build:
+[![CI](https://github.com/Arnobrizwan/applied-llm-systems/actions/workflows/ci.yml/badge.svg)](https://github.com/Arnobrizwan/applied-llm-systems/actions/workflows/ci.yml)
+
+Fifteen small LLM systems covering the patterns an AI engineer is often asked to build:
 retrieval, structured output, context budgeting, evaluation, caching, routing,
 multi-tenancy, adaptation, memory, guardrails, streaming, prompt versioning,
 observability, tool calling, and an agent that repairs its own retrieval.
