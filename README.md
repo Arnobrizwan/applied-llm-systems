@@ -138,7 +138,7 @@ What the real model found that EchoLLM could not:
 
 [`scripts/heldout_comparison.py`](scripts/heldout_comparison.py) asks 44 new
 questions (34 answerable, 10 not in the corpus), written after the pipeline was
-frozen, to three systems that share one index and one refusal gate: BM25 returning
+frozen, to three systems that use the same chunks and refusal rule: BM25 returning
 the whole passage, BM25 returning its best sentence, and project 01 with qwen2.5:3b.
 Full report with every question: [docs/benchmarks/heldout-qwen2.5-3b.md](docs/benchmarks/heldout-qwen2.5-3b.md).
 
@@ -150,8 +150,9 @@ Full report with every question: [docs/benchmarks/heldout-qwen2.5-3b.md](docs/be
 | Median answer length | 50 words | 15 words | 15 words |
 | Latency per question, p95 | 0.4 ms | 0.3 ms | 8.7 s |
 
-RAG scores higher, but by a small margin on a small set. Most of the gain is retrieval
-(hybrid plus reranking finds the right document more often), 10 of the 27 hits
+RAG scores higher, but by a small margin on a small set. It also finds the right
+document more often (hybrid retrieval plus reranking). This compares complete
+pipelines, so it does not isolate retrieval from generation. 10 of the 27 hits
 are the cited-extract fallback rather than model prose, the model's caution cost
 2 answerable questions that BM25 got right, and it is four orders of magnitude
 slower. Three questions fail for every system at the refusal gate, which makes

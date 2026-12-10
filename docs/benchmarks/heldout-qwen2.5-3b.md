@@ -2,7 +2,7 @@
 
 Run 2026-12-10 19:22 UTC on Darwin arm64. Reproduce with `python3 scripts/heldout_comparison.py --model qwen2.5:3b`. Questions: [`heldout-questions.json`](heldout-questions.json). Raw rows: [`heldout-qwen2.5-3b.json`](heldout-qwen2.5-3b.json).
 
-34 answerable questions and 10 unanswerable ones (5 in-domain but not in the corpus, 5 off-topic). They were written after the pipeline, its prompt and its refusal floor were frozen, and none of them repeats a development question. All three systems share one index and one refusal gate, so only the way the answer is produced differs.
+34 answerable questions and 10 unanswerable ones (5 in-domain but not in the corpus, 5 off-topic). They were written after the pipeline, its prompt and its refusal floor were frozen, and none of them repeats a development question. All three systems use the same chunks and the same refusal rule. The RAG pipeline also uses its own hybrid retrieval and reranking, so this compares complete pipelines; it does not isolate what retrieval and generation each contribute.
 
 | Metric | BM25, whole passage | BM25, best sentence | RAG, qwen2.5:3b |
 | :--- | ---: | ---: | ---: |
@@ -21,7 +21,7 @@ Run 2026-12-10 19:22 UTC on Darwin arm64. Reproduce with `python3 scripts/heldou
 
 - Exact fact: 27/34 for the RAG pipeline, 22/34 for the best BM25 sentence, and 25/34 for the whole BM25 passage, which is 50 words long at the median against 15 for RAG.
 - Of the 27 RAG hits, 17 were written by the model and 10 came from the cited-extract fallback after the model left out the citation marker. The model broke the citation contract on 12/34 answerable questions; the fallback kept every shipped answer cited, but those answers are a quoted sentence, not generated text.
-- Right document: 29/34 for RAG (hybrid retrieval plus reranking) against 25/34 for BM25 alone. Most of the gain is retrieval, not generation.
+- Right document: 29/34 for RAG (hybrid retrieval plus reranking) against 25/34 for BM25 alone. RAG retrieval found the right document more often, but this run cannot say how much of the gain comes from retrieval and how much from generation.
 - Unanswerable questions: RAG refused 10/10, plain search 7/10. The refusal gate stopped 7; the model declined the other 3, all in-domain questions the corpus does not answer. The same caution cost 2 answerable questions that BM25 got right.
 - Cost: RAG takes 1.4 s per question at p50 and 8.7 s at p95 on this laptop; BM25 takes under 0.4 ms.
 - Shared misses: 3 answerable questions were refused by the gate for all three systems because their wording shares too few terms with the document. That is the next thing to fix, and it is a retrieval problem, not a model problem.
@@ -30,7 +30,7 @@ Run 2026-12-10 19:22 UTC on Darwin arm64. Reproduce with `python3 scripts/heldou
 
 - "Exact fact" is a case-insensitive substring check against phrases that appear verbatim in the source document. A correct paraphrase counts as a miss, so the model column is a floor.
 - A whole passage contains its fact by construction whenever retrieval finds the right document. That column measures retrieval, and its answers are several times longer than the others.
-- The refusal gate is the same for all three. Unanswerable questions that pass it are answered by both BM25 systems no matter what; only the model can still decline them.
+- The refusal rule is the same for all three. Unanswerable questions that pass it are answered by both BM25 systems no matter what; only the model can still decline them.
 - Latency is end to end per question on one laptop (retrieval plus answer). BM25 runs in-process; the model runs through a local Ollama server.
 
 ## Limits

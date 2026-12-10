@@ -12,9 +12,11 @@ Three systems answer the same held-out questions (docs/benchmarks/heldout-questi
 3. rag            Project 01 as shipped: hybrid retrieval, reranking, the model
                   writes a cited answer, and the citation contract is enforced.
 
-All three share one index and one refusal gate (the retriever-independent
-grounding floor from project 01, unchanged), so the only thing that differs is
-how the answer is produced. Nothing was tuned on these questions.
+All three use the same chunks and the same refusal rule (the grounding floor
+from project 01, unchanged). The RAG pipeline also brings its own hybrid
+retrieval and reranking, so this compares complete pipelines; it does not
+isolate what retrieval and generation each contribute. Nothing was tuned on
+these questions.
 
 Run with a real model (free, offline, needs a local Ollama server):
 
@@ -177,8 +179,9 @@ def report(results: dict) -> str:
         "",
         f"{na} answerable questions and {nu} unanswerable ones ({n_in} in-domain but not in the corpus, "
         f"{nu - n_in} off-topic). They were written after the pipeline, its prompt and its refusal floor were "
-        "frozen, and none of them repeats a development question. All three systems share one index and one "
-        "refusal gate, so only the way the answer is produced differs.",
+        "frozen, and none of them repeats a development question. All three systems use the same chunks and the "
+        "same refusal rule. The RAG pipeline also uses its own hybrid retrieval and reranking, so this compares "
+        "complete pipelines; it does not isolate what retrieval and generation each contribute.",
         "",
         f"| Metric | BM25, whole passage | BM25, best sentence | {rag_label} |",
         "| :--- | ---: | ---: | ---: |",
@@ -203,7 +206,7 @@ def report(results: dict) -> str:
         "source document. A correct paraphrase counts as a miss, so the model column is a floor.",
         "- A whole passage contains its fact by construction whenever retrieval finds the right document. "
         "That column measures retrieval, and its answers are several times longer than the others.",
-        "- The refusal gate is the same for all three. Unanswerable questions that pass it are answered by "
+        "- The refusal rule is the same for all three. Unanswerable questions that pass it are answered by "
         "both BM25 systems no matter what; only the model can still decline them.",
         "- Latency is end to end per question on one laptop (retrieval plus answer). BM25 runs in-process; "
         "the model runs through a local Ollama server.",
@@ -260,7 +263,8 @@ def findings(results: dict) -> List[str]:
         f"The model broke the citation contract on {rag['fallbacks']}/{na} answerable questions; the fallback "
         "kept every shipped answer cited, but those answers are a quoted sentence, not generated text.",
         f"- Right document: {rag['right_source']}/{na} for RAG (hybrid retrieval plus reranking) against "
-        f"{psg['right_source']}/{na} for BM25 alone. Most of the gain is retrieval, not generation.",
+        f"{psg['right_source']}/{na} for BM25 alone. RAG retrieval found the right document more often, but this run cannot say how much of "
+        "the gain comes from retrieval and how much from generation.",
         f"- Unanswerable questions: RAG refused {rag['unanswerable_refused']}/{nu}, plain search "
         f"{psg['unanswerable_refused']}/{nu}. The refusal gate stopped {gate_una}; the model {declined_text} "
         f"The same caution cost {plural(declined_ans, 'answerable question')} that BM25 got right.",
