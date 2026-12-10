@@ -6,7 +6,7 @@ repo reads as one codebase rather than fifteen unrelated demos.
 ## Hard constraints
 
 1. **Zero paid APIs, zero required accounts.** Every demo and every test must run
-   on a stock Python 3.9+ install with no network. Free upgrade paths (Ollama, any
+   on a stock Python 3.10+ install with no network. Free upgrade paths (Ollama, any
    OpenAI-compatible endpoint) are supported through `llmkit`, never required.
 2. **Runtime code imports only the standard library and `llmkit`.** `pytest` is a
    dev dependency and may only be imported inside `tests/`.

@@ -7,7 +7,7 @@ name = "applied-llm-systems"
 version = "1.0.0"
 description = "15 production-shaped applied-LLM systems that run offline on free providers"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Arnob Rizwan Ahmad" }]
 keywords = ["llm", "rag", "evaluation", "agents", "guardrails", "observability"]

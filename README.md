@@ -134,7 +134,7 @@ What the real model found that EchoLLM could not:
 - 15 systems, ~20,100 lines of implementation, ~4,800 lines of tests
 - **497 tests**, all passing, no network and no fixtures recorded from a paid API
 - 15 demos runnable end to end in about 18 seconds
-- CI on Python 3.9, 3.11 and 3.13, running the tests, the demos and the
+- CI on Python 3.10, 3.11 and 3.13, running the tests, the demos and the
   dependency gate on every push
 
 ## Honest limits
