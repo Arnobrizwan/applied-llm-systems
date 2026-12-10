@@ -1,0 +1,1735 @@
+{
+  "systems": {
+    "bm25-passage": {
+      "summary": {
+        "exact": 25,
+        "right_source": 25,
+        "false_refusals": 5,
+        "wrong_answers": 4,
+        "unanswerable_refused": 7,
+        "unanswerable_answered": 3,
+        "in_domain_answered": 3,
+        "fallbacks": 0,
+        "model_declined": 0,
+        "median_words": 50,
+        "p50_ms": 0.23,
+        "p95_ms": 0.43,
+        "reasons": {
+          "answered": 32,
+          "below_grounding_floor": 12
+        }
+      },
+      "rows": [
+        {
+          "refused": false,
+          "text": "Meridian tokens expire 90 days after creation. A rotation window of 14 days lets the old and new token both authenticate, so a deploy can roll forward without downtime. Rotation is triggered from the workspace settings page or with POST /v1/tokens/rotate. Revoking a token takes effect within 30 seconds across all regions.",
+          "doc": "auth-rotation",
+          "reason": "answered",
+          "latency_ms": 0.7,
+          "question": "How long do the old and new tokens both work during a rotation?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 52
+        },
+        {
+          "refused": false,
+          "text": "Meridian tokens expire 90 days after creation. A rotation window of 14 days lets the old and new token both authenticate, so a deploy can roll forward without downtime. Rotation is triggered from the workspace settings page or with POST /v1/tokens/rotate. Revoking a token takes effect within 30 seconds across all regions.",
+          "doc": "auth-rotation",
+          "reason": "answered",
+          "latency_ms": 0.37,
+          "question": "How quickly does revoking a token take effect?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 52
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "reason": "below_grounding_floor",
+          "latency_ms": 0.3,
+          "question": "How long before my API key stops working?",
+          "answerable": true,
+          "exact": false,
+          "right_source": false,
+          "words": 0
+        },
+        {
+          "refused": false,
+          "text": "Meridian authenticates every request with a bearer token in the Authorization header. Tokens are issued per workspace and never per user. A token carries the scopes granted at creation time and cannot be widened afterwards; to add a scope you mint a new token and revoke the old one. Tokens are shown exactly once at creation and stored only as a salted hash.",
+          "doc": "auth-overview",
+          "reason": "answered",
+          "latency_ms": 0.34,
+          "question": "Can I add a new scope to a token I already have?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 63
+        },
+        {
+          "refused": false,
+          "text": "Meridian tokens expire 90 days after creation. A rotation window of 14 days lets the old and new token both authenticate, so a deploy can roll forward without downtime. Rotation is triggered from the workspace settings page or with POST /v1/tokens/rotate. Revoking a token takes effect within 30 seconds across all regions.",
+          "doc": "auth-rotation",
+          "reason": "answered",
+          "latency_ms": 0.44,
+          "question": "How many times can I see a token's value?",
+          "answerable": true,
+          "exact": false,
+          "right_source": false,
+          "words": 52
+        },
+        {
+          "refused": false,
+          "text": "The default rate limit is 600 requests per minute per workspace, burstable to 1000 for 10 seconds. Exceeding the limit returns HTTP 429 with a Retry-After header in seconds. Rate limits are counted per workspace, not per token, so adding tokens does not add capacity. Enterprise plans can raise the sustained limit to 5000 requests per minute on request.",
+          "doc": "rate-limits",
+          "reason": "answered",
+          "latency_ms": 0.41,
+          "question": "Does creating more tokens give my workspace more request capacity?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 59
+        },
+        {
+          "refused": false,
+          "text": "The default rate limit is 600 requests per minute per workspace, burstable to 1000 for 10 seconds. Exceeding the limit returns HTTP 429 with a Retry-After header in seconds. Rate limits are counted per workspace, not per token, so adding tokens does not add capacity. Enterprise plans can raise the sustained limit to 5000 requests per minute on request.",
+          "doc": "rate-limits",
+          "reason": "answered",
+          "latency_ms": 0.43,
+          "question": "What sustained request limit can Enterprise customers ask for?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 59
+        },
+        {
+          "refused": false,
+          "text": "Every Meridian error response carries a stable machine-readable code, a human message and a request_id. 4xx codes are caller errors and should not be retried unchanged. 429 and 5xx are retryable and should use exponential backoff with jitter. The request_id is the only value support needs to trace a call end to end.",
+          "doc": "errors",
+          "reason": "answered",
+          "latency_ms": 0.3,
+          "question": "Which errors should a client retry with backoff?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 53
+        },
+        {
+          "refused": false,
+          "text": "Every Meridian error response carries a stable machine-readable code, a human message and a request_id. 4xx codes are caller errors and should not be retried unchanged. 429 and 5xx are retryable and should use exponential backoff with jitter. The request_id is the only value support needs to trace a call end to end.",
+          "doc": "errors",
+          "reason": "answered",
+          "latency_ms": 0.37,
+          "question": "What should I give support so they can trace a failed call?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 53
+        },
+        {
+          "refused": false,
+          "text": "A workspace owner can request a full export as newline-delimited JSON; the export link is valid for 7 days. Deleting a workspace starts a 30 day grace period during which it can be restored, after which data is purged from primary storage within 24 hours and from backups within 35 days.",
+          "doc": "data-export",
+          "reason": "answered",
+          "latency_ms": 0.26,
+          "question": "Which regions does Meridian run in?",
+          "answerable": true,
+          "exact": false,
+          "right_source": false,
+          "words": 51
+        },
+        {
+          "refused": false,
+          "text": "Meridian runs in three regions: us-east, eu-west and ap-southeast. A workspace is pinned to one region at creation and cannot be moved; customer data never leaves its region. Cross-region reads are served from a read-only replica with a lag budget of 5 seconds.",
+          "doc": "regions",
+          "reason": "answered",
+          "latency_ms": 0.39,
+          "question": "How out of date can a cross-region read be?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 43
+        },
+        {
+          "refused": false,
+          "text": "Meridian runs in three regions: us-east, eu-west and ap-southeast. A workspace is pinned to one region at creation and cannot be moved; customer data never leaves its region. Cross-region reads are served from a read-only replica with a lag budget of 5 seconds.",
+          "doc": "regions",
+          "reason": "answered",
+          "latency_ms": 0.32,
+          "question": "If I pick eu-west, can my data end up in another region?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 43
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "reason": "below_grounding_floor",
+          "latency_ms": 0.23,
+          "question": "When does Meridian bill customers?",
+          "answerable": true,
+          "exact": false,
+          "right_source": false,
+          "words": 0
+        },
+        {
+          "refused": false,
+          "text": "Meridian bills monthly in arrears on the first of the month. Usage is metered in compute-seconds and rounded up to the nearest second per request. Invoices are generated in the workspace currency chosen at signup. A failed payment retries on days 3, 7 and 14 before the workspace is suspended.",
+          "doc": "billing",
+          "reason": "answered",
+          "latency_ms": 0.11,
+          "question": "What unit is usage metered in?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 50
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "reason": "below_grounding_floor",
+          "latency_ms": 0.13,
+          "question": "If a charge on my card fails, what happens next?",
+          "answerable": true,
+          "exact": false,
+          "right_source": false,
+          "words": 0
+        },
+        {
+          "refused": false,
+          "text": "There are three plans. Starter includes 100000 compute-seconds and community support. Growth includes 1 million compute-seconds, a 99.9 percent uptime SLA and email support with a 1 business day response. Enterprise adds a 99.95 percent SLA, single sign-on, audit log export and a named support contact.",
+          "doc": "plans",
+          "reason": "answered",
+          "latency_ms": 0.26,
+          "question": "How many compute-seconds come with the Starter plan?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 46
+        },
+        {
+          "refused": false,
+          "text": "There are three plans. Starter includes 100000 compute-seconds and community support. Growth includes 1 million compute-seconds, a 99.9 percent uptime SLA and email support with a 1 business day response. Enterprise adds a 99.95 percent SLA, single sign-on, audit log export and a named support contact.",
+          "doc": "plans",
+          "reason": "answered",
+          "latency_ms": 0.18,
+          "question": "Which plan includes single sign-on?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 46
+        },
+        {
+          "refused": false,
+          "text": "Audit events record who did what, when, and from which IP, and are retained for 400 days on Enterprise and 90 days otherwise. Events are immutable and exportable as newline-delimited JSON. Audit export is available only to workspace owners.",
+          "doc": "audit",
+          "reason": "answered",
+          "latency_ms": 0.24,
+          "question": "What is the largest SLA credit I can get in a month?",
+          "answerable": true,
+          "exact": false,
+          "right_source": false,
+          "words": 39
+        },
+        {
+          "refused": false,
+          "text": "There are four roles: owner, admin, developer and viewer. Only owners can delete a workspace, export the audit log or change billing. Admins manage members and tokens. Developers can deploy and read logs. Viewers have read-only access to dashboards and no token access at all.",
+          "doc": "roles",
+          "reason": "answered",
+          "latency_ms": 0.22,
+          "question": "How long do I have to claim an SLA credit?",
+          "answerable": true,
+          "exact": false,
+          "right_source": false,
+          "words": 45
+        },
+        {
+          "refused": false,
+          "text": "Meridian delivers webhooks at least once, so consumers must be idempotent on the event id. Each delivery is signed with an HMAC-SHA256 signature over the raw body using the endpoint secret. Failed deliveries retry for 24 hours with exponential backoff. An endpoint failing for 24 hours straight is disabled and the workspace is emailed.",
+          "doc": "webhooks",
+          "reason": "answered",
+          "latency_ms": 0.2,
+          "question": "For how long are failed webhook deliveries retried?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 54
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "reason": "below_grounding_floor",
+          "latency_ms": 0.11,
+          "question": "What should a webhook consumer deduplicate on?",
+          "answerable": true,
+          "exact": false,
+          "right_source": false,
+          "words": 0
+        },
+        {
+          "refused": false,
+          "text": "Meridian publishes official SDKs for Python, TypeScript and Go. The SDKs retry idempotent requests automatically, honour Retry-After, and expose the request_id on every error object. The Python SDK requires 3.9 or newer. Community SDKs exist for Ruby and Java but are not covered by the SLA.",
+          "doc": "sdk",
+          "reason": "answered",
+          "latency_ms": 0.17,
+          "question": "Which languages have official SDKs?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 46
+        },
+        {
+          "refused": false,
+          "text": "Meridian publishes official SDKs for Python, TypeScript and Go. The SDKs retry idempotent requests automatically, honour Retry-After, and expose the request_id on every error object. The Python SDK requires 3.9 or newer. Community SDKs exist for Ruby and Java but are not covered by the SLA.",
+          "doc": "sdk",
+          "reason": "answered",
+          "latency_ms": 0.2,
+          "question": "Is the Ruby SDK covered by the SLA?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 46
+        },
+        {
+          "refused": false,
+          "text": "List endpoints are cursor paginated. Pass limit up to 200 and follow the next_cursor field until it is null. Offset pagination is not supported because it produces duplicates and gaps when rows are inserted mid-scan. Cursors are opaque and expire after 24 hours.",
+          "doc": "pagination",
+          "reason": "answered",
+          "latency_ms": 0.21,
+          "question": "Why is offset pagination not supported?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 43
+        },
+        {
+          "refused": false,
+          "text": "Any POST accepts an Idempotency-Key header. Meridian stores the first response for that key for 24 hours and replays it for repeat requests, so a network timeout can be retried without double-charging. Keys are scoped to the workspace and the endpoint. Reusing a key with a different body returns 422.",
+          "doc": "idempotency",
+          "reason": "answered",
+          "latency_ms": 0.18,
+          "question": "What happens if I reuse an idempotency key with a different body?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 50
+        },
+        {
+          "refused": false,
+          "text": "Audit events record who did what, when, and from which IP, and are retained for 400 days on Enterprise and 90 days otherwise. Events are immutable and exportable as newline-delimited JSON. Audit export is available only to workspace owners.",
+          "doc": "audit",
+          "reason": "answered",
+          "latency_ms": 0.22,
+          "question": "How long are audit events kept on Enterprise?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 39
+        },
+        {
+          "refused": false,
+          "text": "Enterprise workspaces can enable SAML 2.0 single sign-on with any IdP supporting SP-initiated flows. Just-in-time provisioning creates a member on first login with the default role. Enabling SSO does not disable existing password logins until enforcement is switched on separately.",
+          "doc": "sso",
+          "reason": "answered",
+          "latency_ms": 0.16,
+          "question": "Does turning on SSO switch off password logins?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 40
+        },
+        {
+          "refused": false,
+          "text": "There are four roles: owner, admin, developer and viewer. Only owners can delete a workspace, export the audit log or change billing. Admins manage members and tokens. Developers can deploy and read logs. Viewers have read-only access to dashboards and no token access at all.",
+          "doc": "roles",
+          "reason": "answered",
+          "latency_ms": 0.11,
+          "question": "Who is allowed to change billing details?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 45
+        },
+        {
+          "refused": false,
+          "text": "Request logs are retained for 30 days and are searchable by request_id, status code and endpoint. Log lines over 64 KB are truncated with a marker. Logs can be streamed to an external sink over HTTPS; delivery is best effort and is not part of the SLA.",
+          "doc": "logs",
+          "reason": "answered",
+          "latency_ms": 0.19,
+          "question": "What happens to a log line bigger than 64 KB?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 47
+        },
+        {
+          "refused": false,
+          "text": "Scheduled maintenance windows are announced at least 72 hours ahead on the status page and by email to owners. Windows are capped at two hours and never overlap between regions, so a multi-region deployment stays available throughout. Emergency maintenance skips the notice period and is announced when it starts.",
+          "doc": "maintenance",
+          "reason": "answered",
+          "latency_ms": 0.23,
+          "question": "How long can a scheduled maintenance window last?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 49
+        },
+        {
+          "refused": false,
+          "text": "Severity 1 means total loss of service in a region and pages the on-call within 5 minutes. Severity 2 is degraded performance affecting many workspaces. A public post-incident review is published within 5 business days for every severity 1, including timeline, root cause and the corrective actions with owners and dates.",
+          "doc": "incidents",
+          "reason": "answered",
+          "latency_ms": 0.26,
+          "question": "How fast is the on-call engineer paged for a severity 1 incident?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 51
+        },
+        {
+          "refused": false,
+          "text": "A workspace owner can request a full export as newline-delimited JSON; the export link is valid for 7 days. Deleting a workspace starts a 30 day grace period during which it can be restored, after which data is purged from primary storage within 24 hours and from backups within 35 days.",
+          "doc": "data-export",
+          "reason": "answered",
+          "latency_ms": 0.43,
+          "question": "How long until backups of a deleted workspace are wiped?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 51
+        },
+        {
+          "refused": false,
+          "text": "A workspace owner can request a full export as newline-delimited JSON; the export link is valid for 7 days. Deleting a workspace starts a 30 day grace period during which it can be restored, after which data is purged from primary storage within 24 hours and from backups within 35 days.",
+          "doc": "data-export",
+          "reason": "answered",
+          "latency_ms": 0.3,
+          "question": "How long is a data export download link valid?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 51
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "reason": "below_grounding_floor",
+          "latency_ms": 0.3,
+          "question": "Can the support team look at my workspace data?",
+          "answerable": true,
+          "exact": false,
+          "right_source": false,
+          "words": 0
+        },
+        {
+          "refused": false,
+          "text": "The default rate limit is 600 requests per minute per workspace, burstable to 1000 for 10 seconds. Exceeding the limit returns HTTP 429 with a Retry-After header in seconds. Rate limits are counted per workspace, not per token, so adding tokens does not add capacity. Enterprise plans can raise the sustained limit to 5000 requests per minute on request.",
+          "doc": "rate-limits",
+          "reason": "answered",
+          "latency_ms": 0.3,
+          "question": "How much does the Growth plan cost per month?",
+          "answerable": false,
+          "kind": "in-domain",
+          "words": 59
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "reason": "below_grounding_floor",
+          "latency_ms": 0.1,
+          "question": "What is the maximum webhook payload size?",
+          "answerable": false,
+          "kind": "in-domain",
+          "words": 0
+        },
+        {
+          "refused": false,
+          "text": "Enterprise workspaces can enable SAML 2.0 single sign-on with any IdP supporting SP-initiated flows. Just-in-time provisioning creates a member on first login with the default role. Enabling SSO does not disable existing password logins until enforcement is switched on separately.",
+          "doc": "sso",
+          "reason": "answered",
+          "latency_ms": 0.28,
+          "question": "Does Meridian support SCIM user provisioning?",
+          "answerable": false,
+          "kind": "in-domain",
+          "words": 40
+        },
+        {
+          "refused": false,
+          "text": "Every Meridian error response carries a stable machine-readable code, a human message and a request_id. 4xx codes are caller errors and should not be retried unchanged. 429 and 5xx are retryable and should use exponential backoff with jitter. The request_id is the only value support needs to trace a call end to end.",
+          "doc": "errors",
+          "reason": "answered",
+          "latency_ms": 0.29,
+          "question": "What phone number do I call for Meridian support?",
+          "answerable": false,
+          "kind": "in-domain",
+          "words": 53
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "reason": "below_grounding_floor",
+          "latency_ms": 0.22,
+          "question": "Which encryption algorithm protects data at rest?",
+          "answerable": false,
+          "kind": "in-domain",
+          "words": 0
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "reason": "below_grounding_floor",
+          "latency_ms": 0.09,
+          "question": "Who painted the Mona Lisa?",
+          "answerable": false,
+          "kind": "off-topic",
+          "words": 0
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "reason": "below_grounding_floor",
+          "latency_ms": 0.1,
+          "question": "What is the speed of light in a vacuum?",
+          "answerable": false,
+          "kind": "off-topic",
+          "words": 0
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "reason": "below_grounding_floor",
+          "latency_ms": 0.09,
+          "question": "What is the largest ocean on Earth?",
+          "answerable": false,
+          "kind": "off-topic",
+          "words": 0
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "reason": "below_grounding_floor",
+          "latency_ms": 0.11,
+          "question": "How many players are on a cricket team?",
+          "answerable": false,
+          "kind": "off-topic",
+          "words": 0
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "reason": "below_grounding_floor",
+          "latency_ms": 0.09,
+          "question": "What language is spoken in Brazil?",
+          "answerable": false,
+          "kind": "off-topic",
+          "words": 0
+        }
+      ]
+    },
+    "bm25-sentence": {
+      "summary": {
+        "exact": 22,
+        "right_source": 25,
+        "false_refusals": 5,
+        "wrong_answers": 7,
+        "unanswerable_refused": 7,
+        "unanswerable_answered": 3,
+        "in_domain_answered": 3,
+        "fallbacks": 0,
+        "model_declined": 0,
+        "median_words": 15,
+        "p50_ms": 0.24,
+        "p95_ms": 0.33,
+        "reasons": {
+          "answered": 32,
+          "below_grounding_floor": 12
+        }
+      },
+      "rows": [
+        {
+          "refused": false,
+          "text": "A rotation window of 14 days lets the old and new token both authenticate, so a deploy can roll forward without downtime.",
+          "doc": "auth-rotation",
+          "reason": "answered",
+          "latency_ms": 0.78,
+          "question": "How long do the old and new tokens both work during a rotation?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 22
+        },
+        {
+          "refused": false,
+          "text": "Revoking a token takes effect within 30 seconds across all regions.",
+          "doc": "auth-rotation",
+          "reason": "answered",
+          "latency_ms": 0.37,
+          "question": "How quickly does revoking a token take effect?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 11
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "reason": "below_grounding_floor",
+          "latency_ms": 0.14,
+          "question": "How long before my API key stops working?",
+          "answerable": true,
+          "exact": false,
+          "right_source": false,
+          "words": 0
+        },
+        {
+          "refused": false,
+          "text": "A token carries the scopes granted at creation time and cannot be widened afterwards; to add a scope you mint a new token and revoke the old one.",
+          "doc": "auth-overview",
+          "reason": "answered",
+          "latency_ms": 0.33,
+          "question": "Can I add a new scope to a token I already have?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 28
+        },
+        {
+          "refused": false,
+          "text": "Meridian tokens expire 90 days after creation.",
+          "doc": "auth-rotation",
+          "reason": "answered",
+          "latency_ms": 0.3,
+          "question": "How many times can I see a token's value?",
+          "answerable": true,
+          "exact": false,
+          "right_source": false,
+          "words": 7
+        },
+        {
+          "refused": false,
+          "text": "Rate limits are counted per workspace, not per token, so adding tokens does not add capacity.",
+          "doc": "rate-limits",
+          "reason": "answered",
+          "latency_ms": 0.33,
+          "question": "Does creating more tokens give my workspace more request capacity?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 16
+        },
+        {
+          "refused": false,
+          "text": "Enterprise plans can raise the sustained limit to 5000 requests per minute on request.",
+          "doc": "rate-limits",
+          "reason": "answered",
+          "latency_ms": 0.31,
+          "question": "What sustained request limit can Enterprise customers ask for?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 14
+        },
+        {
+          "refused": false,
+          "text": "Every Meridian error response carries a stable machine-readable code, a human message and a request_id.",
+          "doc": "errors",
+          "reason": "answered",
+          "latency_ms": 0.28,
+          "question": "Which errors should a client retry with backoff?",
+          "answerable": true,
+          "exact": false,
+          "right_source": true,
+          "words": 15
+        },
+        {
+          "refused": false,
+          "text": "The request_id is the only value support needs to trace a call end to end.",
+          "doc": "errors",
+          "reason": "answered",
+          "latency_ms": 0.32,
+          "question": "What should I give support so they can trace a failed call?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 15
+        },
+        {
+          "refused": false,
+          "text": "A workspace owner can request a full export as newline-delimited JSON; the export link is valid for 7 days.",
+          "doc": "data-export",
+          "reason": "answered",
+          "latency_ms": 0.26,
+          "question": "Which regions does Meridian run in?",
+          "answerable": true,
+          "exact": false,
+          "right_source": false,
+          "words": 19
+        },
+        {
+          "refused": false,
+          "text": "Cross-region reads are served from a read-only replica with a lag budget of 5 seconds.",
+          "doc": "regions",
+          "reason": "answered",
+          "latency_ms": 0.29,
+          "question": "How out of date can a cross-region read be?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 15
+        },
+        {
+          "refused": false,
+          "text": "Meridian runs in three regions: us-east, eu-west and ap-southeast.",
+          "doc": "regions",
+          "reason": "answered",
+          "latency_ms": 0.31,
+          "question": "If I pick eu-west, can my data end up in another region?",
+          "answerable": true,
+          "exact": false,
+          "right_source": true,
+          "words": 9
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "reason": "below_grounding_floor",
+          "latency_ms": 0.21,
+          "question": "When does Meridian bill customers?",
+          "answerable": true,
+          "exact": false,
+          "right_source": false,
+          "words": 0
+        },
+        {
+          "refused": false,
+          "text": "Usage is metered in compute-seconds and rounded up to the nearest second per request.",
+          "doc": "billing",
+          "reason": "answered",
+          "latency_ms": 0.15,
+          "question": "What unit is usage metered in?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 14
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "reason": "below_grounding_floor",
+          "latency_ms": 0.13,
+          "question": "If a charge on my card fails, what happens next?",
+          "answerable": true,
+          "exact": false,
+          "right_source": false,
+          "words": 0
+        },
+        {
+          "refused": false,
+          "text": "Starter includes 100000 compute-seconds and community support.",
+          "doc": "plans",
+          "reason": "answered",
+          "latency_ms": 0.29,
+          "question": "How many compute-seconds come with the Starter plan?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 7
+        },
+        {
+          "refused": false,
+          "text": "Enterprise adds a 99.95 percent SLA, single sign-on, audit log export and a named support contact.",
+          "doc": "plans",
+          "reason": "answered",
+          "latency_ms": 0.22,
+          "question": "Which plan includes single sign-on?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 16
+        },
+        {
+          "refused": false,
+          "text": "Audit events record who did what, when, and from which IP, and are retained for 400 days on Enterprise and 90 days otherwise.",
+          "doc": "audit",
+          "reason": "answered",
+          "latency_ms": 0.28,
+          "question": "What is the largest SLA credit I can get in a month?",
+          "answerable": true,
+          "exact": false,
+          "right_source": false,
+          "words": 23
+        },
+        {
+          "refused": false,
+          "text": "There are four roles: owner, admin, developer and viewer.",
+          "doc": "roles",
+          "reason": "answered",
+          "latency_ms": 0.27,
+          "question": "How long do I have to claim an SLA credit?",
+          "answerable": true,
+          "exact": false,
+          "right_source": false,
+          "words": 9
+        },
+        {
+          "refused": false,
+          "text": "Failed deliveries retry for 24 hours with exponential backoff.",
+          "doc": "webhooks",
+          "reason": "answered",
+          "latency_ms": 0.26,
+          "question": "For how long are failed webhook deliveries retried?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 9
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "reason": "below_grounding_floor",
+          "latency_ms": 0.12,
+          "question": "What should a webhook consumer deduplicate on?",
+          "answerable": true,
+          "exact": false,
+          "right_source": false,
+          "words": 0
+        },
+        {
+          "refused": false,
+          "text": "Meridian publishes official SDKs for Python, TypeScript and Go.",
+          "doc": "sdk",
+          "reason": "answered",
+          "latency_ms": 0.21,
+          "question": "Which languages have official SDKs?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 9
+        },
+        {
+          "refused": false,
+          "text": "Community SDKs exist for Ruby and Java but are not covered by the SLA.",
+          "doc": "sdk",
+          "reason": "answered",
+          "latency_ms": 0.23,
+          "question": "Is the Ruby SDK covered by the SLA?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 14
+        },
+        {
+          "refused": false,
+          "text": "Offset pagination is not supported because it produces duplicates and gaps when rows are inserted mid-scan.",
+          "doc": "pagination",
+          "reason": "answered",
+          "latency_ms": 0.26,
+          "question": "Why is offset pagination not supported?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 16
+        },
+        {
+          "refused": false,
+          "text": "Reusing a key with a different body returns 422.",
+          "doc": "idempotency",
+          "reason": "answered",
+          "latency_ms": 0.24,
+          "question": "What happens if I reuse an idempotency key with a different body?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 9
+        },
+        {
+          "refused": false,
+          "text": "Audit events record who did what, when, and from which IP, and are retained for 400 days on Enterprise and 90 days otherwise.",
+          "doc": "audit",
+          "reason": "answered",
+          "latency_ms": 0.26,
+          "question": "How long are audit events kept on Enterprise?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 23
+        },
+        {
+          "refused": false,
+          "text": "Enabling SSO does not disable existing password logins until enforcement is switched on separately.",
+          "doc": "sso",
+          "reason": "answered",
+          "latency_ms": 0.18,
+          "question": "Does turning on SSO switch off password logins?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 14
+        },
+        {
+          "refused": false,
+          "text": "Only owners can delete a workspace, export the audit log or change billing.",
+          "doc": "roles",
+          "reason": "answered",
+          "latency_ms": 0.16,
+          "question": "Who is allowed to change billing details?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 13
+        },
+        {
+          "refused": false,
+          "text": "Log lines over 64 KB are truncated with a marker.",
+          "doc": "logs",
+          "reason": "answered",
+          "latency_ms": 0.24,
+          "question": "What happens to a log line bigger than 64 KB?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 10
+        },
+        {
+          "refused": false,
+          "text": "Scheduled maintenance windows are announced at least 72 hours ahead on the status page and by email to owners.",
+          "doc": "maintenance",
+          "reason": "answered",
+          "latency_ms": 0.28,
+          "question": "How long can a scheduled maintenance window last?",
+          "answerable": true,
+          "exact": false,
+          "right_source": true,
+          "words": 19
+        },
+        {
+          "refused": false,
+          "text": "Severity 1 means total loss of service in a region and pages the on-call within 5 minutes.",
+          "doc": "incidents",
+          "reason": "answered",
+          "latency_ms": 0.32,
+          "question": "How fast is the on-call engineer paged for a severity 1 incident?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 17
+        },
+        {
+          "refused": false,
+          "text": "Deleting a workspace starts a 30 day grace period during which it can be restored, after which data is purged from primary storage within 24 hours and from backups within 35 days.",
+          "doc": "data-export",
+          "reason": "answered",
+          "latency_ms": 0.29,
+          "question": "How long until backups of a deleted workspace are wiped?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 32
+        },
+        {
+          "refused": false,
+          "text": "A workspace owner can request a full export as newline-delimited JSON; the export link is valid for 7 days.",
+          "doc": "data-export",
+          "reason": "answered",
+          "latency_ms": 0.27,
+          "question": "How long is a data export download link valid?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 19
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "reason": "below_grounding_floor",
+          "latency_ms": 0.21,
+          "question": "Can the support team look at my workspace data?",
+          "answerable": true,
+          "exact": false,
+          "right_source": false,
+          "words": 0
+        },
+        {
+          "refused": false,
+          "text": "Enterprise plans can raise the sustained limit to 5000 requests per minute on request.",
+          "doc": "rate-limits",
+          "reason": "answered",
+          "latency_ms": 0.25,
+          "question": "How much does the Growth plan cost per month?",
+          "answerable": false,
+          "kind": "in-domain",
+          "words": 14
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "reason": "below_grounding_floor",
+          "latency_ms": 0.07,
+          "question": "What is the maximum webhook payload size?",
+          "answerable": false,
+          "kind": "in-domain",
+          "words": 0
+        },
+        {
+          "refused": false,
+          "text": "Enterprise workspaces can enable SAML 2.0 single sign-on with any IdP supporting SP-initiated flows.",
+          "doc": "sso",
+          "reason": "answered",
+          "latency_ms": 0.23,
+          "question": "Does Meridian support SCIM user provisioning?",
+          "answerable": false,
+          "kind": "in-domain",
+          "words": 14
+        },
+        {
+          "refused": false,
+          "text": "The request_id is the only value support needs to trace a call end to end.",
+          "doc": "errors",
+          "reason": "answered",
+          "latency_ms": 0.24,
+          "question": "What phone number do I call for Meridian support?",
+          "answerable": false,
+          "kind": "in-domain",
+          "words": 15
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "reason": "below_grounding_floor",
+          "latency_ms": 0.14,
+          "question": "Which encryption algorithm protects data at rest?",
+          "answerable": false,
+          "kind": "in-domain",
+          "words": 0
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "reason": "below_grounding_floor",
+          "latency_ms": 0.04,
+          "question": "Who painted the Mona Lisa?",
+          "answerable": false,
+          "kind": "off-topic",
+          "words": 0
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "reason": "below_grounding_floor",
+          "latency_ms": 0.05,
+          "question": "What is the speed of light in a vacuum?",
+          "answerable": false,
+          "kind": "off-topic",
+          "words": 0
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "reason": "below_grounding_floor",
+          "latency_ms": 0.04,
+          "question": "What is the largest ocean on Earth?",
+          "answerable": false,
+          "kind": "off-topic",
+          "words": 0
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "reason": "below_grounding_floor",
+          "latency_ms": 0.05,
+          "question": "How many players are on a cricket team?",
+          "answerable": false,
+          "kind": "off-topic",
+          "words": 0
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "reason": "below_grounding_floor",
+          "latency_ms": 0.04,
+          "question": "What language is spoken in Brazil?",
+          "answerable": false,
+          "kind": "off-topic",
+          "words": 0
+        }
+      ]
+    },
+    "rag": {
+      "summary": {
+        "exact": 27,
+        "right_source": 29,
+        "false_refusals": 5,
+        "wrong_answers": 2,
+        "unanswerable_refused": 10,
+        "unanswerable_answered": 0,
+        "in_domain_answered": 0,
+        "fallbacks": 12,
+        "model_declined": 5,
+        "median_words": 15,
+        "p50_ms": 1416.28,
+        "p95_ms": 8708.58,
+        "reasons": {
+          "extractive_fallback": 12,
+          "answered": 17,
+          "below_grounding_floor": 10,
+          "model_declined": 5
+        }
+      },
+      "rows": [
+        {
+          "refused": false,
+          "text": "A rotation window of 14 days lets the old and new token both authenticate, so a deploy can roll forward without downtime [S1].",
+          "doc": "auth-rotation",
+          "docs": [
+            "auth-rotation"
+          ],
+          "reason": "extractive_fallback",
+          "latency_ms": 1245.42,
+          "question": "How long do the old and new tokens both work during a rotation?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 23
+        },
+        {
+          "refused": false,
+          "text": "Revoking a token takes effect within 30 seconds across all regions, as stated in [S1].",
+          "doc": "auth-rotation",
+          "docs": [
+            "auth-rotation"
+          ],
+          "reason": "answered",
+          "latency_ms": 1341.47,
+          "question": "How quickly does revoking a token take effect?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 15
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "docs": [],
+          "reason": "below_grounding_floor",
+          "latency_ms": 18.73,
+          "question": "How long before my API key stops working?",
+          "answerable": true,
+          "exact": false,
+          "right_source": false,
+          "words": 0
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "docs": [],
+          "reason": "model_declined",
+          "latency_ms": 1118.06,
+          "question": "Can I add a new scope to a token I already have?",
+          "answerable": true,
+          "exact": false,
+          "right_source": false,
+          "words": 0
+        },
+        {
+          "refused": false,
+          "text": "[S1] Tokens are shown exactly once at creation and stored only as a salted hash.",
+          "doc": "auth-overview",
+          "docs": [
+            "auth-overview"
+          ],
+          "reason": "answered",
+          "latency_ms": 1231.56,
+          "question": "How many times can I see a token's value?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 15
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "docs": [],
+          "reason": "model_declined",
+          "latency_ms": 1109.78,
+          "question": "Does creating more tokens give my workspace more request capacity?",
+          "answerable": true,
+          "exact": false,
+          "right_source": false,
+          "words": 0
+        },
+        {
+          "refused": false,
+          "text": "Enterprise plans can raise the sustained limit to 5000 requests per minute on request. [S1]",
+          "doc": "rate-limits",
+          "docs": [
+            "rate-limits"
+          ],
+          "reason": "answered",
+          "latency_ms": 1422.17,
+          "question": "What sustained request limit can Enterprise customers ask for?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 15
+        },
+        {
+          "refused": false,
+          "text": "429 and 5xx codes are retryable and should use exponential backoff with jitter. [S1]",
+          "doc": "errors",
+          "docs": [
+            "errors"
+          ],
+          "reason": "answered",
+          "latency_ms": 1795.6,
+          "question": "Which errors should a client retry with backoff?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 14
+        },
+        {
+          "refused": false,
+          "text": "The request_id is the only value support needs to trace a call end to end, as stated in [S1].",
+          "doc": "errors",
+          "docs": [
+            "errors"
+          ],
+          "reason": "answered",
+          "latency_ms": 1326.45,
+          "question": "What should I give support so they can trace a failed call?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 19
+        },
+        {
+          "refused": false,
+          "text": "Meridian runs in three regions: us-east, eu-west and ap-southeast. [S1]",
+          "doc": "regions",
+          "docs": [
+            "regions"
+          ],
+          "reason": "answered",
+          "latency_ms": 1614.89,
+          "question": "Which regions does Meridian run in?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 10
+        },
+        {
+          "refused": false,
+          "text": "A cross-region read from Meridian can be out of date by up to 5 seconds. This information is found in [S1], which states \"Cross-region reads are served from a read-only replica with a lag budget of 5 seconds.\"",
+          "doc": "regions",
+          "docs": [
+            "regions"
+          ],
+          "reason": "answered",
+          "latency_ms": 2255.04,
+          "question": "How out of date can a cross-region read be?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 38
+        },
+        {
+          "refused": false,
+          "text": "Meridian runs in three regions: us-east, eu-west and ap-southeast [S1].",
+          "doc": "regions",
+          "docs": [
+            "regions"
+          ],
+          "reason": "extractive_fallback",
+          "latency_ms": 887.91,
+          "question": "If I pick eu-west, can my data end up in another region?",
+          "answerable": true,
+          "exact": false,
+          "right_source": true,
+          "words": 10
+        },
+        {
+          "refused": false,
+          "text": "Meridian bills monthly in arrears on the first of the month [S1].",
+          "doc": "billing",
+          "docs": [
+            "billing"
+          ],
+          "reason": "extractive_fallback",
+          "latency_ms": 1410.39,
+          "question": "When does Meridian bill customers?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 12
+        },
+        {
+          "refused": false,
+          "text": "Usage is metered in compute-seconds and rounded up to the nearest second per request. [S1]",
+          "doc": "billing",
+          "docs": [
+            "billing"
+          ],
+          "reason": "answered",
+          "latency_ms": 1396.93,
+          "question": "What unit is usage metered in?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 15
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "docs": [],
+          "reason": "below_grounding_floor",
+          "latency_ms": 14.82,
+          "question": "If a charge on my card fails, what happens next?",
+          "answerable": true,
+          "exact": false,
+          "right_source": false,
+          "words": 0
+        },
+        {
+          "refused": false,
+          "text": "Starter includes 100000 compute-seconds and community support [S1].",
+          "doc": "plans",
+          "docs": [
+            "plans"
+          ],
+          "reason": "extractive_fallback",
+          "latency_ms": 1605.55,
+          "question": "How many compute-seconds come with the Starter plan?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 8
+        },
+        {
+          "refused": false,
+          "text": "Enterprise plans can raise the sustained limit to 5000 requests per minute on request. [S4] This evidence does not directly answer which plan includes single sign-on. [S2] states that Enterprise workspaces can enable SAML 2.0 single sign-on with any IdP supporting SP-initiated flows. Just-in-time provisioning creates a member on first login with the default role. Enabling SSO does not disable existing password logins until enforcement is switched on separately. [S2] [S2]",
+          "doc": "rate-limits",
+          "docs": [
+            "rate-limits",
+            "sso"
+          ],
+          "reason": "answered",
+          "latency_ms": 3943.14,
+          "question": "Which plan includes single sign-on?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 71
+        },
+        {
+          "refused": false,
+          "text": "Breaching the SLA credits 10 percent of the monthly fee per 0.1 percent below target, capped at 50 percent [S1].",
+          "doc": "sla",
+          "docs": [
+            "sla"
+          ],
+          "reason": "extractive_fallback",
+          "latency_ms": 1190.85,
+          "question": "What is the largest SLA credit I can get in a month?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 20
+        },
+        {
+          "refused": false,
+          "text": "The credits must be claimed within 30 days. [S1]",
+          "doc": "sla",
+          "docs": [
+            "sla"
+          ],
+          "reason": "answered",
+          "latency_ms": 1305.67,
+          "question": "How long do I have to claim an SLA credit?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 9
+        },
+        {
+          "refused": false,
+          "text": "Failed deliveries retry for 24 hours with exponential backoff [S1].",
+          "doc": "webhooks",
+          "docs": [
+            "webhooks"
+          ],
+          "reason": "extractive_fallback",
+          "latency_ms": 1572.81,
+          "question": "For how long are failed webhook deliveries retried?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 10
+        },
+        {
+          "refused": false,
+          "text": "Meridian delivers webhooks at least once, so consumers must be idempotent on the event id [S1].",
+          "doc": "webhooks",
+          "docs": [
+            "webhooks"
+          ],
+          "reason": "extractive_fallback",
+          "latency_ms": 1215.64,
+          "question": "What should a webhook consumer deduplicate on?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 16
+        },
+        {
+          "refused": false,
+          "text": "Official SDKs are available for Python, TypeScript, and Go. [S1]",
+          "doc": "sdk",
+          "docs": [
+            "sdk"
+          ],
+          "reason": "answered",
+          "latency_ms": 1651.13,
+          "question": "Which languages have official SDKs?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 10
+        },
+        {
+          "refused": false,
+          "text": "[S1] Community SDKs exist for Ruby and Java but are not covered by the SLA.",
+          "doc": "sdk",
+          "docs": [
+            "sdk"
+          ],
+          "reason": "answered",
+          "latency_ms": 1733.98,
+          "question": "Is the Ruby SDK covered by the SLA?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 15
+        },
+        {
+          "refused": false,
+          "text": "Offset pagination is not supported because it produces duplicates and gaps when rows are inserted mid-scan [S1].",
+          "doc": "pagination",
+          "docs": [
+            "pagination"
+          ],
+          "reason": "extractive_fallback",
+          "latency_ms": 1835.92,
+          "question": "Why is offset pagination not supported?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 17
+        },
+        {
+          "refused": false,
+          "text": "Reusing a key with a different body returns 422 [S1].",
+          "doc": "idempotency",
+          "docs": [
+            "idempotency"
+          ],
+          "reason": "extractive_fallback",
+          "latency_ms": 1984.52,
+          "question": "What happens if I reuse an idempotency key with a different body?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 10
+        },
+        {
+          "refused": false,
+          "text": "Audit events are retained for 400 days on Enterprise. [S1]",
+          "doc": "audit",
+          "docs": [
+            "audit"
+          ],
+          "reason": "answered",
+          "latency_ms": 1615.4,
+          "question": "How long are audit events kept on Enterprise?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 10
+        },
+        {
+          "refused": false,
+          "text": "[S1] Enabling SSO does not disable existing password logins until enforcement is switched on separately.",
+          "doc": "sso",
+          "docs": [
+            "sso"
+          ],
+          "reason": "answered",
+          "latency_ms": 1746.46,
+          "question": "Does turning on SSO switch off password logins?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 15
+        },
+        {
+          "refused": false,
+          "text": "Only owners are allowed to change billing details. [S1]",
+          "doc": "roles",
+          "docs": [
+            "roles"
+          ],
+          "reason": "answered",
+          "latency_ms": 1610.57,
+          "question": "Who is allowed to change billing details?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 9
+        },
+        {
+          "refused": false,
+          "text": "Log lines over 64 KB are truncated with a marker [S1].",
+          "doc": "logs",
+          "docs": [
+            "logs"
+          ],
+          "reason": "extractive_fallback",
+          "latency_ms": 1800.41,
+          "question": "What happens to a log line bigger than 64 KB?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 11
+        },
+        {
+          "refused": false,
+          "text": "Scheduled maintenance windows are announced at least 72 hours ahead on the status page and by email to owners [S1].",
+          "doc": "maintenance",
+          "docs": [
+            "maintenance"
+          ],
+          "reason": "extractive_fallback",
+          "latency_ms": 1578.69,
+          "question": "How long can a scheduled maintenance window last?",
+          "answerable": true,
+          "exact": false,
+          "right_source": true,
+          "words": 20
+        },
+        {
+          "refused": false,
+          "text": "Incident response Severity 1 means total loss of service in a region and pages the on-call within 5 minutes. [S1]",
+          "doc": "incidents",
+          "docs": [
+            "incidents"
+          ],
+          "reason": "answered",
+          "latency_ms": 2563.31,
+          "question": "How fast is the on-call engineer paged for a severity 1 incident?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 20
+        },
+        {
+          "refused": false,
+          "text": "Deleting a workspace starts a 30 day grace period during which it can be restored, after which data is purged from primary storage within 24 hours and from backups within 35 days [S1].",
+          "doc": "data-export",
+          "docs": [
+            "data-export"
+          ],
+          "reason": "extractive_fallback",
+          "latency_ms": 2348.14,
+          "question": "How long until backups of a deleted workspace are wiped?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 33
+        },
+        {
+          "refused": false,
+          "text": "A workspace owner can request a full export as newline-delimited JSON, and the export link is valid for 7 days. [S1]",
+          "doc": "data-export",
+          "docs": [
+            "data-export"
+          ],
+          "reason": "answered",
+          "latency_ms": 5439.77,
+          "question": "How long is a data export download link valid?",
+          "answerable": true,
+          "exact": true,
+          "right_source": true,
+          "words": 21
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "docs": [],
+          "reason": "below_grounding_floor",
+          "latency_ms": 18.08,
+          "question": "Can the support team look at my workspace data?",
+          "answerable": true,
+          "exact": false,
+          "right_source": false,
+          "words": 0
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "docs": [],
+          "reason": "model_declined",
+          "latency_ms": 8983.14,
+          "question": "How much does the Growth plan cost per month?",
+          "answerable": false,
+          "kind": "in-domain",
+          "words": 0
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "docs": [],
+          "reason": "below_grounding_floor",
+          "latency_ms": 19.7,
+          "question": "What is the maximum webhook payload size?",
+          "answerable": false,
+          "kind": "in-domain",
+          "words": 0
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "docs": [],
+          "reason": "model_declined",
+          "latency_ms": 18673.57,
+          "question": "Does Meridian support SCIM user provisioning?",
+          "answerable": false,
+          "kind": "in-domain",
+          "words": 0
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "docs": [],
+          "reason": "model_declined",
+          "latency_ms": 8708.58,
+          "question": "What phone number do I call for Meridian support?",
+          "answerable": false,
+          "kind": "in-domain",
+          "words": 0
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "docs": [],
+          "reason": "below_grounding_floor",
+          "latency_ms": 28.39,
+          "question": "Which encryption algorithm protects data at rest?",
+          "answerable": false,
+          "kind": "in-domain",
+          "words": 0
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "docs": [],
+          "reason": "below_grounding_floor",
+          "latency_ms": 15.26,
+          "question": "Who painted the Mona Lisa?",
+          "answerable": false,
+          "kind": "off-topic",
+          "words": 0
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "docs": [],
+          "reason": "below_grounding_floor",
+          "latency_ms": 7.9,
+          "question": "What is the speed of light in a vacuum?",
+          "answerable": false,
+          "kind": "off-topic",
+          "words": 0
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "docs": [],
+          "reason": "below_grounding_floor",
+          "latency_ms": 6.71,
+          "question": "What is the largest ocean on Earth?",
+          "answerable": false,
+          "kind": "off-topic",
+          "words": 0
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "docs": [],
+          "reason": "below_grounding_floor",
+          "latency_ms": 7.09,
+          "question": "How many players are on a cricket team?",
+          "answerable": false,
+          "kind": "off-topic",
+          "words": 0
+        },
+        {
+          "refused": true,
+          "text": "",
+          "doc": null,
+          "docs": [],
+          "reason": "below_grounding_floor",
+          "latency_ms": 6.96,
+          "question": "What language is spoken in Brazil?",
+          "answerable": false,
+          "kind": "off-topic",
+          "words": 0
+        }
+      ]
+    }
+  },
+  "n_answerable": 34,
+  "n_unanswerable": 10,
+  "model": "qwen2.5:3b",
+  "run_at": "2026-12-10 19:22 UTC",
+  "machine": "Darwin arm64",
+  "json_name": "heldout-qwen2.5-3b.json"
+}

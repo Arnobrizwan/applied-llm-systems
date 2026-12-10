@@ -19,7 +19,7 @@ git clone https://github.com/Arnobrizwan/applied-llm-systems
 cd applied-llm-systems
 python3 -m pip install -e ".[dev]"   # pytest, and nothing else
 
-python3 -m pytest                    # 497 tests
+python3 -m pytest                    # 503 tests
 python3 scripts/run_all_demos.py     # all 15 demos, end to end, ~18s
 ```
 
@@ -134,10 +134,33 @@ What the real model found that EchoLLM could not:
   prompt also offered the refusal phrase, and the model used it to decline
   answerable questions, so the shipped prompt asks only for the markers.
 
+### Held-out check: does the model beat plain search?
+
+[`scripts/heldout_comparison.py`](scripts/heldout_comparison.py) asks 44 new
+questions (34 answerable, 10 not in the corpus), written after the pipeline was
+frozen, to three systems that share one index and one refusal gate: BM25 returning
+the whole passage, BM25 returning its best sentence, and project 01 with qwen2.5:3b.
+Full report with every question: [docs/benchmarks/heldout-qwen2.5-3b.md](docs/benchmarks/heldout-qwen2.5-3b.md).
+
+| 34 answerable + 10 unanswerable | BM25 passage | BM25 sentence | RAG, qwen2.5:3b |
+| :--- | ---: | ---: | ---: |
+| Answer contains the exact fact | 25/34 | 22/34 | **27/34** |
+| Cites or comes from the right document | 25/34 | 25/34 | **29/34** |
+| Unanswerable questions refused | 7/10 | 7/10 | **10/10** |
+| Median answer length | 50 words | 15 words | 15 words |
+| Latency per question, p95 | 0.4 ms | 0.3 ms | 8.7 s |
+
+RAG wins, but by less than the headline suggests. Most of the gain is retrieval
+(hybrid plus reranking finds the right document more often), 10 of the 27 hits
+are the cited-extract fallback rather than model prose, the model's caution cost
+2 answerable questions that BM25 got right, and it is four orders of magnitude
+slower. Three questions fail for every system at the refusal gate, which makes
+retrieval the next thing to fix.
+
 ## What is in here
 
 - 15 systems, ~20,100 lines of implementation, ~4,800 lines of tests
-- **497 tests**, all passing, no network and no fixtures recorded from a paid API
+- **503 tests**, all passing, no network and no fixtures recorded from a paid API
 - 15 demos runnable end to end in about 18 seconds
 - CI on Python 3.10, 3.11 and 3.13, running the tests, the demos and the
   dependency gate on every push
