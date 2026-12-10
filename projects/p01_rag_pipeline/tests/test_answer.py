@@ -131,3 +131,34 @@ def test_evaluation_counts_citations_not_questions(pipeline):
         "answers cite more than one source, so the denominator cannot be question count"
     assert report.answer.citations_invalid == 0
     assert len(report.per_question) == len(gold_questions())
+
+
+def test_model_decline_is_a_refusal_not_an_extract(pipeline, evidence):
+    """Found by the real-model benchmark: a decline used to become an extractive answer."""
+    shy = ScriptedLLM([REFUSAL_TEXT])
+    answerer = CitedAnswerer(llm=shy, document_frequencies=pipeline.answerer.df,
+                             corpus_size=pipeline.answerer.corpus_size)
+    answer = answerer.answer("How long is a token valid before it expires?", evidence)
+    assert answer.refused
+    assert answer.reason == "model_declined"
+    assert not answer.fallback_used
+
+
+def test_citation_retry_recovers_an_uncited_answer(pipeline, evidence):
+    model = ScriptedLLM(["Tokens expire after 90 days.", "Tokens expire after 90 days [S1]."])
+    answerer = CitedAnswerer(llm=model, citation_retries=1,
+                             document_frequencies=pipeline.answerer.df,
+                             corpus_size=pipeline.answerer.corpus_size)
+    answer = answerer.answer("How long is a token valid before it expires?", evidence)
+    assert len(model.calls) == 2
+    assert answer.reason == "answered_after_citation_retry"
+    assert not answer.fallback_used and answer.valid_citations
+    assert "missing evidence markers" in model.calls[1][-1].content
+
+
+def test_citation_retry_is_off_by_default(pipeline, evidence):
+    model = ScriptedLLM(["Tokens expire after 90 days."])
+    answerer = CitedAnswerer(llm=model, document_frequencies=pipeline.answerer.df,
+                             corpus_size=pipeline.answerer.corpus_size)
+    answer = answerer.answer("How long is a token valid before it expires?", evidence)
+    assert len(model.calls) == 1 and answer.fallback_used

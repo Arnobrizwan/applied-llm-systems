@@ -17,7 +17,7 @@ git clone https://github.com/Arnobrizwan/applied-llm-systems
 cd applied-llm-systems
 python3 -m pip install -e ".[dev]"   # pytest, and nothing else
 
-python3 -m pytest                    # 494 tests
+python3 -m pytest                    # 497 tests
 python3 scripts/run_all_demos.py     # all 15 demos, end to end, ~18s
 ```
 
@@ -99,10 +99,40 @@ export LLM_PROVIDER=openai OPENAI_COMPAT_BASE_URL=http://localhost:8080/v1
 
 Full matrix, including what the hashing embedder can and cannot do: [docs/PROVIDERS.md](docs/PROVIDERS.md).
 
+## Measured on a real local model
+
+The numbers in the table above come from EchoLLM. To check that the pipelines
+hold up with a real model behind them, [`scripts/real_model_benchmark.py`](scripts/real_model_benchmark.py)
+runs projects 01 and 02 against **qwen2.5:3b** on a laptop through Ollama: free,
+offline, no key. Full report: [docs/benchmarks/qwen2.5-3b.md](docs/benchmarks/qwen2.5-3b.md).
+
+| Project 01, 15 gold questions + 8 out-of-corpus | qwen2.5:3b | + 1 citation retry |
+| :--- | ---: | ---: |
+| Answer cites the gold document | 15/15 | 15/15 |
+| Model's own answer kept, with valid citations | 6/15 | **12/15** |
+| Uncited answer replaced by a cited extract | 7/15 | 1/15 |
+| Citation markers that resolve to a real chunk | 13/13 | 13/13 |
+| Out-of-corpus questions refused | 8/8 | 8/8 |
+
+Project 02: all 20 support tickets produced schema-valid JSON on the first
+attempt, with and without Ollama's constrained decoding.
+
+What the real model found that EchoLLM could not:
+
+- The model often answers correctly but drops the `[S1]` markers. The citation
+  contract caught every case, so no uncited prose was shipped.
+- A model's "insufficient evidence" reply was being turned into an extractive
+  answer, because the decline was checked after the citation contract. Fixed,
+  with a test.
+- One corrective re-prompt (`CitedAnswerer(citation_retries=1)`, off by default)
+  doubles the answers that keep the model's own wording. A first version of that
+  prompt also offered the refusal phrase, and the model used it to decline
+  answerable questions, so the shipped prompt asks only for the markers.
+
 ## What is in here
 
 - 15 systems, ~20,100 lines of implementation, ~4,800 lines of tests
-- **494 tests**, all passing, no network and no fixtures recorded from a paid API
+- **497 tests**, all passing, no network and no fixtures recorded from a paid API
 - 15 demos runnable end to end in about 18 seconds
 - CI on Python 3.9, 3.11 and 3.13, running the tests, the demos and the
   dependency gate on every push

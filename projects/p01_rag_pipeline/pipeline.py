@@ -190,6 +190,7 @@ def replace_answerer(answerer: CitedAnswerer, config: PipelineConfig) -> CitedAn
         document_frequencies=answerer.df,
         corpus_size=answerer.corpus_size,
         extractive_fallback=answerer.extractive_fallback,
+        citation_retries=answerer.citation_retries,
     )
 
 

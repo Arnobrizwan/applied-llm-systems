@@ -46,6 +46,7 @@ from llmkit import (
     Chunk,
     LLMProvider,
     ScoredChunk,
+    assistant,
     count_message_tokens,
     get_llm,
     system,
@@ -130,6 +131,7 @@ class CitedAnswerer:
         document_frequencies: Optional[Dict[str, int]] = None,
         corpus_size: int = 0,
         extractive_fallback: bool = True,
+        citation_retries: int = 0,
     ):
         self.llm = llm or get_llm()
         self.grounding_floor = grounding_floor
@@ -138,6 +140,10 @@ class CitedAnswerer:
         self.df = document_frequencies or {}
         self.corpus_size = max(corpus_size, 1)
         self.extractive_fallback = extractive_fallback
+        # Extra calls allowed when an answer comes back with no resolvable marker.
+        # Off by default so the deterministic numbers in the README are unchanged;
+        # scripts/real_model_benchmark.py measures what one retry buys on a real model.
+        self.citation_retries = max(0, citation_retries)
 
     # -- grounding -------------------------------------------------------
     def _idf(self, term: str) -> float:
@@ -257,33 +263,60 @@ class CitedAnswerer:
 
         messages, marker_map = self.build_messages(question, evidence)
         response = self.llm.complete(messages)
+        prompt_tokens = response.prompt_tokens or count_message_tokens(messages)
+        completion_tokens = response.completion_tokens
+        latency_ms = response.latency_ms
+
+        # A decline has no citation by definition, so it has to be recognised
+        # before the citation contract is checked. Checked afterwards, every
+        # decline was turned into an extractive answer and this branch never ran.
+        if self._is_refusal(response.text):
+            return Answer(question=question, text=REFUSAL_TEXT, refused=True,
+                          reason="model_declined", grounding=grounding,
+                          evidence=list(evidence[: self.max_evidence]),
+                          prompt_tokens=prompt_tokens, completion_tokens=completion_tokens,
+                          latency_ms=latency_ms)
+
         text, citations = self.validate(response.text.strip(), marker_map)
+        retried = 0
+        while not any(c.valid for c in citations) and retried < self.citation_retries:
+            retried += 1
+            follow_up = list(messages) + [
+                assistant(response.text),
+                # No refusal escape hatch here: offering one made a 3B model decline
+                # 9 of 15 answerable questions instead of adding the markers.
+                user("Your answer is missing evidence markers. Return the same answer, with the "
+                     "marker of the evidence it came from, like [S1], at the end of each sentence."),
+            ]
+            response = self.llm.complete(follow_up)
+            prompt_tokens += response.prompt_tokens or count_message_tokens(follow_up)
+            completion_tokens += response.completion_tokens
+            latency_ms += response.latency_ms
+            if self._is_refusal(response.text):
+                return Answer(question=question, text=REFUSAL_TEXT, refused=True,
+                              reason="model_declined", grounding=grounding,
+                              evidence=list(evidence[: self.max_evidence]),
+                              prompt_tokens=prompt_tokens, completion_tokens=completion_tokens,
+                              latency_ms=latency_ms)
+            text, citations = self.validate(response.text.strip(), marker_map)
 
         fallback_used = False
-        reason = "answered"
+        reason = "answered_after_citation_retry" if retried else "answered"
         if not any(c.valid for c in citations):
             if not self.extractive_fallback:
                 return Answer(
                     question=question, text=REFUSAL_TEXT, refused=True,
                     reason="citation_contract_broken", grounding=grounding,
                     evidence=list(evidence[: self.max_evidence]),
-                    prompt_tokens=response.prompt_tokens,
-                    completion_tokens=response.completion_tokens,
-                    latency_ms=response.latency_ms,
+                    prompt_tokens=prompt_tokens,
+                    completion_tokens=completion_tokens,
+                    latency_ms=latency_ms,
                 )
             text, citations = self._extractive_answer(question, marker_map)
             fallback_used = True
             reason = "extractive_fallback"
         elif any(not c.valid for c in citations):
             reason = "answered_with_stripped_citations"
-
-        if text.strip().lower().startswith(REFUSAL_TEXT):
-            return Answer(question=question, text=REFUSAL_TEXT, refused=True,
-                          reason="model_declined", grounding=grounding,
-                          evidence=list(evidence[: self.max_evidence]),
-                          prompt_tokens=response.prompt_tokens,
-                          completion_tokens=response.completion_tokens,
-                          latency_ms=response.latency_ms)
 
         return Answer(
             question=question,
@@ -294,7 +327,11 @@ class CitedAnswerer:
             reason=reason,
             grounding=grounding,
             fallback_used=fallback_used,
-            prompt_tokens=response.prompt_tokens or count_message_tokens(messages),
-            completion_tokens=response.completion_tokens,
-            latency_ms=response.latency_ms,
+            prompt_tokens=prompt_tokens,
+            completion_tokens=completion_tokens,
+            latency_ms=latency_ms,
         )
+
+    @staticmethod
+    def _is_refusal(text: str) -> bool:
+        return (text or "").strip().lower().rstrip(".").startswith(REFUSAL_TEXT)

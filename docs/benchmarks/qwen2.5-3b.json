@@ -1,0 +1,624 @@
+{
+  "model": "qwen2.5:3b",
+  "run_at": "2026-12-10 13:54 UTC",
+  "machine": "Darwin arm64",
+  "rag": {
+    "echo": {
+      "gold_reasons": {
+        "answered": 12,
+        "extractive_fallback": 3
+      },
+      "gold": {
+        "n": 15,
+        "grounded_answer_rate": 0.467,
+        "cited_doc_precision": 0.867,
+        "citation_validity": 1.0,
+        "citations_emitted": 27,
+        "citations_invalid": 0,
+        "refusal_rate": 0.0,
+        "contract_break_rate": 0.2
+      },
+      "off_topic": {
+        "n": 8,
+        "refused": 8,
+        "reasons": [
+          "below_grounding_floor"
+        ]
+      },
+      "model_calls": 15,
+      "median_latency_ms": 0.6,
+      "per_question": [
+        {
+          "question": "How long is a Meridian token valid before it expires?",
+          "gold_doc": "auth-rotation",
+          "refused": false,
+          "reason": "answered",
+          "cited": [
+            "auth-overview",
+            "auth-rotation"
+          ],
+          "grounding": 0.682,
+          "text": "(Authentication overview) Meridian authenticates every request with a bearer token in the Authorization header [S5]. (Token rotation) Meridian tokens expire 90 days after creation [S1]."
+        },
+        {
+          "question": "What happens if I go over the request rate limit?",
+          "gold_doc": "rate-limits",
+          "refused": false,
+          "reason": "extractive_fallback",
+          "cited": [
+            "rate-limits"
+          ],
+          "grounding": 0.466,
+          "text": "The default rate limit is 600 requests per minute per workspace, burstable to 1000 for 10 seconds [S1]."
+        },
+        {
+          "question": "Can I move a workspace to a different region later?",
+          "gold_doc": "regions",
+          "refused": false,
+          "reason": "answered",
+          "cited": [
+            "maintenance",
+            "regions"
+          ],
+          "grounding": 0.64,
+          "text": "(Scheduled maintenance) Scheduled maintenance windows are announced at least 72 hours ahead on the status page and by email to owners [S5]. (Regions and data residency) Meridian runs in three regions: us-east, eu-west and ap-southeast [S1]."
+        },
+        {
+          "question": "How are webhook deliveries authenticated?",
+          "gold_doc": "webhooks",
+          "refused": false,
+          "reason": "answered",
+          "cited": [
+            "support",
+            "webhooks"
+          ],
+          "grounding": 0.691,
+          "text": "(Support channels) Community support is a public forum with no response guarantee [S5]. (Webhooks) Meridian delivers webhooks at least once, so consumers must be idempotent on the event id [S1]."
+        },
+        {
+          "question": "What is the uptime target on the Growth plan?",
+          "gold_doc": "plans",
+          "refused": false,
+          "reason": "extractive_fallback",
+          "cited": [
+            "sla"
+          ],
+          "grounding": 0.755,
+          "text": "The Growth SLA is 99.9 percent monthly uptime, measured as successful responses over total valid requests, excluding scheduled maintenance announced 72 hours ahead [S1]."
+        },
+        {
+          "question": "How do I stop a retried payment request from charging twice?",
+          "gold_doc": "idempotency",
+          "refused": false,
+          "reason": "answered",
+          "cited": [
+            "sla",
+            "idempotency"
+          ],
+          "grounding": 0.355,
+          "text": "(Service level agreement) The Growth SLA is 99.9 percent monthly uptime, measured as successful responses over total valid requests, excluding scheduled maintenance announced 72 hours ahead [S5]. (Idempotency keys) Any POST accepts an Idempotency-Key header [S1]."
+        },
+        {
+          "question": "Which role is allowed to export the audit log?",
+          "gold_doc": "roles",
+          "refused": false,
+          "reason": "answered",
+          "cited": [
+            "logs",
+            "audit"
+          ],
+          "grounding": 0.66,
+          "text": "(Log retention) Request logs are retained for 30 days and are searchable by request_id, status code and endpoint [S5]. (Audit log) Audit events record who did what, when, and from which IP, and are retained for 400 days on Enterprise and 90 days otherwise [S3]."
+        },
+        {
+          "question": "How long are request logs kept?",
+          "gold_doc": "logs",
+          "refused": false,
+          "reason": "answered",
+          "cited": [
+            "data-export",
+            "logs"
+          ],
+          "grounding": 0.409,
+          "text": "(Data export and deletion) A workspace owner can request a full export as newline-delimited JSON; the export link is valid for 7 days [S5]. (Log retention) Request logs are retained for 30 days and are searchable by request_id, status code and endpoint [S1]."
+        },
+        {
+          "question": "How much notice is given before scheduled maintenance?",
+          "gold_doc": "maintenance",
+          "refused": false,
+          "reason": "answered",
+          "cited": [
+            "sdk",
+            "maintenance"
+          ],
+          "grounding": 0.648,
+          "text": "(Official SDKs) Meridian publishes official SDKs for Python, TypeScript and Go [S5]. (Scheduled maintenance) Scheduled maintenance windows are announced at least 72 hours ahead on the status page and by email to owners [S1]."
+        },
+        {
+          "question": "When is a public post-incident review published?",
+          "gold_doc": "incidents",
+          "refused": false,
+          "reason": "answered",
+          "cited": [
+            "idempotency",
+            "incidents"
+          ],
+          "grounding": 1.0,
+          "text": "(Idempotency keys) Any POST accepts an Idempotency-Key header [S5]. (Incident response) Severity 1 means total loss of service in a region and pages the on-call within 5 minutes [S1]."
+        },
+        {
+          "question": "How long can a deleted workspace be restored?",
+          "gold_doc": "data-export",
+          "refused": false,
+          "reason": "extractive_fallback",
+          "cited": [
+            "data-export"
+          ],
+          "grounding": 1.0,
+          "text": "Deleting a workspace starts a 30 day grace period during which it can be restored, after which data is purged from primary storage within 24 hours and from backups within 35 days [S1]."
+        },
+        {
+          "question": "What is the maximum page size on list endpoints?",
+          "gold_doc": "pagination",
+          "refused": false,
+          "reason": "answered",
+          "cited": [
+            "maintenance",
+            "pagination"
+          ],
+          "grounding": 0.311,
+          "text": "(Scheduled maintenance) Scheduled maintenance windows are announced at least 72 hours ahead on the status page and by email to owners [S5]. (Pagination) List endpoints are cursor paginated [S1]."
+        },
+        {
+          "question": "Which Python version does the official SDK need?",
+          "gold_doc": "sdk",
+          "refused": false,
+          "reason": "answered",
+          "cited": [
+            "auth-rotation",
+            "sdk"
+          ],
+          "grounding": 0.554,
+          "text": "(Token rotation) Meridian tokens expire 90 days after creation [S5]. (Official SDKs) Meridian publishes official SDKs for Python, TypeScript and Go [S1]."
+        },
+        {
+          "question": "How is a failed invoice payment retried?",
+          "gold_doc": "billing",
+          "refused": false,
+          "reason": "answered",
+          "cited": [
+            "roles",
+            "billing"
+          ],
+          "grounding": 0.777,
+          "text": "(Roles and permissions) There are four roles: owner, admin, developer and viewer [S5]. (Billing and invoices) Meridian bills monthly in arrears on the first of the month [S1]."
+        },
+        {
+          "question": "What does a severity 1 incident mean?",
+          "gold_doc": "incidents",
+          "refused": false,
+          "reason": "answered",
+          "cited": [
+            "regions",
+            "incidents"
+          ],
+          "grounding": 1.0,
+          "text": "(Regions and data residency) Meridian runs in three regions: us-east, eu-west and ap-southeast [S5]. (Incident response) Severity 1 means total loss of service in a region and pages the on-call within 5 minutes [S1]."
+        }
+      ]
+    },
+    "real": {
+      "gold_reasons": {
+        "extractive_fallback": 7,
+        "model_declined": 2,
+        "answered": 6
+      },
+      "gold": {
+        "n": 15,
+        "grounded_answer_rate": 0.733,
+        "cited_doc_precision": 1.0,
+        "citation_validity": 1.0,
+        "citations_emitted": 13,
+        "citations_invalid": 0,
+        "refusal_rate": 0.133,
+        "contract_break_rate": 0.538
+      },
+      "off_topic": {
+        "n": 8,
+        "refused": 8,
+        "reasons": [
+          "below_grounding_floor"
+        ]
+      },
+      "model_calls": 15,
+      "median_latency_ms": 3296.5,
+      "per_question": [
+        {
+          "question": "How long is a Meridian token valid before it expires?",
+          "gold_doc": "auth-rotation",
+          "refused": false,
+          "reason": "extractive_fallback",
+          "cited": [
+            "auth-rotation"
+          ],
+          "grounding": 0.682,
+          "text": "Meridian tokens expire 90 days after creation [S1]."
+        },
+        {
+          "question": "What happens if I go over the request rate limit?",
+          "gold_doc": "rate-limits",
+          "refused": false,
+          "reason": "extractive_fallback",
+          "cited": [
+            "rate-limits"
+          ],
+          "grounding": 0.466,
+          "text": "The default rate limit is 600 requests per minute per workspace, burstable to 1000 for 10 seconds [S1]."
+        },
+        {
+          "question": "Can I move a workspace to a different region later?",
+          "gold_doc": "regions",
+          "refused": true,
+          "reason": "model_declined",
+          "cited": [],
+          "grounding": 0.64,
+          "text": "insufficient evidence"
+        },
+        {
+          "question": "How are webhook deliveries authenticated?",
+          "gold_doc": "webhooks",
+          "refused": false,
+          "reason": "extractive_fallback",
+          "cited": [
+            "webhooks"
+          ],
+          "grounding": 0.691,
+          "text": "Meridian delivers webhooks at least once, so consumers must be idempotent on the event id [S1]."
+        },
+        {
+          "question": "What is the uptime target on the Growth plan?",
+          "gold_doc": "plans",
+          "refused": false,
+          "reason": "answered",
+          "cited": [
+            "plans"
+          ],
+          "grounding": 0.755,
+          "text": "The Growth plan includes a 99.9 percent uptime SLA. [S2]"
+        },
+        {
+          "question": "How do I stop a retried payment request from charging twice?",
+          "gold_doc": "idempotency",
+          "refused": true,
+          "reason": "model_declined",
+          "cited": [],
+          "grounding": 0.355,
+          "text": "insufficient evidence"
+        },
+        {
+          "question": "Which role is allowed to export the audit log?",
+          "gold_doc": "roles",
+          "refused": false,
+          "reason": "answered",
+          "cited": [
+            "roles"
+          ],
+          "grounding": 0.66,
+          "text": "Only owners are allowed to export the audit log. [S1]"
+        },
+        {
+          "question": "How long are request logs kept?",
+          "gold_doc": "logs",
+          "refused": false,
+          "reason": "extractive_fallback",
+          "cited": [
+            "logs"
+          ],
+          "grounding": 0.409,
+          "text": "Request logs are retained for 30 days and are searchable by request_id, status code and endpoint [S1]."
+        },
+        {
+          "question": "How much notice is given before scheduled maintenance?",
+          "gold_doc": "maintenance",
+          "refused": false,
+          "reason": "answered",
+          "cited": [
+            "maintenance"
+          ],
+          "grounding": 0.648,
+          "text": "Scheduled maintenance windows are announced at least 72 hours ahead on the status page and by email to owners. [S1]"
+        },
+        {
+          "question": "When is a public post-incident review published?",
+          "gold_doc": "incidents",
+          "refused": false,
+          "reason": "extractive_fallback",
+          "cited": [
+            "incidents"
+          ],
+          "grounding": 1.0,
+          "text": "A public post-incident review is published within 5 business days for every severity 1, including timeline, root cause and the corrective actions with owners and dates [S1]."
+        },
+        {
+          "question": "How long can a deleted workspace be restored?",
+          "gold_doc": "data-export",
+          "refused": false,
+          "reason": "extractive_fallback",
+          "cited": [
+            "data-export"
+          ],
+          "grounding": 1.0,
+          "text": "Deleting a workspace starts a 30 day grace period during which it can be restored, after which data is purged from primary storage within 24 hours and from backups within 35 days [S1]."
+        },
+        {
+          "question": "What is the maximum page size on list endpoints?",
+          "gold_doc": "pagination",
+          "refused": false,
+          "reason": "answered",
+          "cited": [
+            "pagination"
+          ],
+          "grounding": 0.311,
+          "text": "200 [S1]"
+        },
+        {
+          "question": "Which Python version does the official SDK need?",
+          "gold_doc": "sdk",
+          "refused": false,
+          "reason": "answered",
+          "cited": [
+            "sdk"
+          ],
+          "grounding": 0.554,
+          "text": "3.9 or newer [S1]"
+        },
+        {
+          "question": "How is a failed invoice payment retried?",
+          "gold_doc": "billing",
+          "refused": false,
+          "reason": "answered",
+          "cited": [
+            "billing"
+          ],
+          "grounding": 0.777,
+          "text": "A failed payment retries on days 3, 7 and 14 before the workspace is suspended. [S1]"
+        },
+        {
+          "question": "What does a severity 1 incident mean?",
+          "gold_doc": "incidents",
+          "refused": false,
+          "reason": "extractive_fallback",
+          "cited": [
+            "incidents"
+          ],
+          "grounding": 1.0,
+          "text": "Severity 1 means total loss of service in a region and pages the on-call within 5 minutes [S1]."
+        }
+      ]
+    },
+    "real_retry": {
+      "gold_reasons": {
+        "answered_after_citation_retry": 6,
+        "model_declined": 2,
+        "answered": 6,
+        "extractive_fallback": 1
+      },
+      "gold": {
+        "n": 15,
+        "grounded_answer_rate": 0.733,
+        "cited_doc_precision": 1.0,
+        "citation_validity": 1.0,
+        "citations_emitted": 13,
+        "citations_invalid": 0,
+        "refusal_rate": 0.133,
+        "contract_break_rate": 0.077
+      },
+      "off_topic": {
+        "n": 8,
+        "refused": 8,
+        "reasons": [
+          "below_grounding_floor"
+        ]
+      },
+      "model_calls": 22,
+      "median_latency_ms": 2955.0,
+      "per_question": [
+        {
+          "question": "How long is a Meridian token valid before it expires?",
+          "gold_doc": "auth-rotation",
+          "refused": false,
+          "reason": "answered_after_citation_retry",
+          "cited": [
+            "auth-rotation"
+          ],
+          "grounding": 0.682,
+          "text": "How long is a Meridian token valid before it expires? [S1]"
+        },
+        {
+          "question": "What happens if I go over the request rate limit?",
+          "gold_doc": "rate-limits",
+          "refused": false,
+          "reason": "answered_after_citation_retry",
+          "cited": [
+            "rate-limits"
+          ],
+          "grounding": 0.466,
+          "text": "What happens if I go over the request rate limit? [S1] HTTP 429 with a Retry-After header in seconds is returned."
+        },
+        {
+          "question": "Can I move a workspace to a different region later?",
+          "gold_doc": "regions",
+          "refused": true,
+          "reason": "model_declined",
+          "cited": [],
+          "grounding": 0.64,
+          "text": "insufficient evidence"
+        },
+        {
+          "question": "How are webhook deliveries authenticated?",
+          "gold_doc": "webhooks",
+          "refused": false,
+          "reason": "answered_after_citation_retry",
+          "cited": [
+            "webhooks"
+          ],
+          "grounding": 0.691,
+          "text": "How are webhook deliveries authenticated? [S1] Each delivery is signed with an HMAC-SHA256 signature over the raw body using the endpoint secret."
+        },
+        {
+          "question": "What is the uptime target on the Growth plan?",
+          "gold_doc": "plans",
+          "refused": false,
+          "reason": "answered",
+          "cited": [
+            "plans"
+          ],
+          "grounding": 0.755,
+          "text": "The Growth plan includes a 99.9 percent uptime SLA. [S2]"
+        },
+        {
+          "question": "How do I stop a retried payment request from charging twice?",
+          "gold_doc": "idempotency",
+          "refused": true,
+          "reason": "model_declined",
+          "cited": [],
+          "grounding": 0.355,
+          "text": "insufficient evidence"
+        },
+        {
+          "question": "Which role is allowed to export the audit log?",
+          "gold_doc": "roles",
+          "refused": false,
+          "reason": "answered",
+          "cited": [
+            "roles"
+          ],
+          "grounding": 0.66,
+          "text": "Only owners are allowed to export the audit log. [S1]"
+        },
+        {
+          "question": "How long are request logs kept?",
+          "gold_doc": "logs",
+          "refused": false,
+          "reason": "extractive_fallback",
+          "cited": [
+            "logs"
+          ],
+          "grounding": 0.409,
+          "text": "Request logs are retained for 30 days and are searchable by request_id, status code and endpoint [S1]."
+        },
+        {
+          "question": "How much notice is given before scheduled maintenance?",
+          "gold_doc": "maintenance",
+          "refused": false,
+          "reason": "answered",
+          "cited": [
+            "maintenance"
+          ],
+          "grounding": 0.648,
+          "text": "Scheduled maintenance windows are announced at least 72 hours ahead on the status page and by email to owners. [S1]"
+        },
+        {
+          "question": "When is a public post-incident review published?",
+          "gold_doc": "incidents",
+          "refused": false,
+          "reason": "answered_after_citation_retry",
+          "cited": [
+            "incidents"
+          ],
+          "grounding": 1.0,
+          "text": "When is a public post-incident review published? [S1] Public post-incident review is published within 5 business days for every severity 1."
+        },
+        {
+          "question": "How long can a deleted workspace be restored?",
+          "gold_doc": "data-export",
+          "refused": false,
+          "reason": "answered_after_citation_retry",
+          "cited": [
+            "data-export"
+          ],
+          "grounding": 1.0,
+          "text": "How long can a deleted workspace be restored? [S1]"
+        },
+        {
+          "question": "What is the maximum page size on list endpoints?",
+          "gold_doc": "pagination",
+          "refused": false,
+          "reason": "answered",
+          "cited": [
+            "pagination"
+          ],
+          "grounding": 0.311,
+          "text": "200 [S1]"
+        },
+        {
+          "question": "Which Python version does the official SDK need?",
+          "gold_doc": "sdk",
+          "refused": false,
+          "reason": "answered",
+          "cited": [
+            "sdk"
+          ],
+          "grounding": 0.554,
+          "text": "3.9 or newer [S1]"
+        },
+        {
+          "question": "How is a failed invoice payment retried?",
+          "gold_doc": "billing",
+          "refused": false,
+          "reason": "answered",
+          "cited": [
+            "billing"
+          ],
+          "grounding": 0.777,
+          "text": "A failed payment retries on days 3, 7 and 14 before the workspace is suspended. [S1]"
+        },
+        {
+          "question": "What does a severity 1 incident mean?",
+          "gold_doc": "incidents",
+          "refused": false,
+          "reason": "answered_after_citation_retry",
+          "cited": [
+            "incidents"
+          ],
+          "grounding": 1.0,
+          "text": "A severity 1 incident means total loss of service in a region and pages the on-call within 5 minutes. [S1]"
+        }
+      ]
+    }
+  },
+  "structured": {
+    "plain": {
+      "n": 20,
+      "first_attempt_parsed": 20,
+      "first_attempt_valid": 20,
+      "valid_within_3": 20,
+      "sources": {
+        "clean": 20,
+        "repaired": 0,
+        "reprompted": 0,
+        "fallback": 0
+      },
+      "mean_attempts": 1.0,
+      "model_calls": 20,
+      "median_latency_ms": 12446.6,
+      "failures": []
+    },
+    "constrained": {
+      "n": 20,
+      "first_attempt_parsed": 20,
+      "first_attempt_valid": 20,
+      "valid_within_3": 20,
+      "sources": {
+        "clean": 20,
+        "repaired": 0,
+        "reprompted": 0,
+        "fallback": 0
+      },
+      "mean_attempts": 1.0,
+      "model_calls": 20,
+      "median_latency_ms": 15759.0,
+      "failures": []
+    }
+  }
+}
