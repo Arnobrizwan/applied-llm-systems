@@ -22,7 +22,7 @@ Run 2026-12-10 19:22 UTC on Darwin arm64. Reproduce with `python3 scripts/heldou
 - Exact fact: 27/34 for the RAG pipeline, 22/34 for the best BM25 sentence, and 25/34 for the whole BM25 passage, which is 50 words long at the median against 15 for RAG.
 - Of the 27 RAG hits, 17 were written by the model and 10 came from the cited-extract fallback after the model left out the citation marker. The model broke the citation contract on 12/34 answerable questions; the fallback kept every shipped answer cited, but those answers are a quoted sentence, not generated text.
 - Right document: 29/34 for RAG (hybrid retrieval plus reranking) against 25/34 for BM25 alone. Most of the gain is retrieval, not generation.
-- Unanswerable questions: RAG refused 10/10, plain search 7/10. The refusal gate stopped 7; the model declined the other 3 (3 of them in-domain questions the corpus does not answer). The same caution cost 2 answerable question(s) that BM25 got right.
+- Unanswerable questions: RAG refused 10/10, plain search 7/10. The refusal gate stopped 7; the model declined the other 3, all in-domain questions the corpus does not answer. The same caution cost 2 answerable questions that BM25 got right.
 - Cost: RAG takes 1.4 s per question at p50 and 8.7 s at p95 on this laptop; BM25 takes under 0.4 ms.
 - Shared misses: 3 answerable questions were refused by the gate for all three systems because their wording shares too few terms with the document. That is the next thing to fix, and it is a retrieval problem, not a model problem.
 

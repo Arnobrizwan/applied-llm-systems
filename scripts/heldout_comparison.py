@@ -64,6 +64,10 @@ def p95(values: List[float]) -> float:
     return ordered[max(0, math.ceil(0.95 * len(ordered)) - 1)]
 
 
+def plural(n: int, noun: str) -> str:
+    return f"{n} {noun}" + ("" if n == 1 else "s")
+
+
 def contains_any(text: str, phrases: List[str]) -> bool:
     low = (text or "").lower()
     return any(p.lower() in low for p in phrases)
@@ -241,6 +245,10 @@ def findings(results: dict) -> List[str]:
         1 for i, r in enumerate(rows)
         if r["answerable"] and all(sys_rows[i]["reason"] == "below_grounding_floor" for sys_rows in all_rows)
     )
+    if declined_una and declined_una == declined_una_in:
+        declined_text = f"declined the other {declined_una}, all in-domain questions the corpus does not answer."
+    else:
+        declined_text = f"declined the other {declined_una} ({declined_una_in} in-domain)."
     return [
         "## What it shows",
         "",
@@ -254,9 +262,8 @@ def findings(results: dict) -> List[str]:
         f"- Right document: {rag['right_source']}/{na} for RAG (hybrid retrieval plus reranking) against "
         f"{psg['right_source']}/{na} for BM25 alone. Most of the gain is retrieval, not generation.",
         f"- Unanswerable questions: RAG refused {rag['unanswerable_refused']}/{nu}, plain search "
-        f"{psg['unanswerable_refused']}/{nu}. The refusal gate stopped {gate_una}; the model "
-        f"declined the other {declined_una} ({declined_una_in} of them in-domain questions the corpus does not answer). The same caution "
-        f"cost {declined_ans} answerable question(s) that BM25 got right.",
+        f"{psg['unanswerable_refused']}/{nu}. The refusal gate stopped {gate_una}; the model {declined_text} "
+        f"The same caution cost {plural(declined_ans, 'answerable question')} that BM25 got right.",
         f"- Cost: RAG takes {rag['p50_ms'] / 1000:.1f} s per question at p50 and {rag['p95_ms'] / 1000:.1f} s at p95 "
         f"on this laptop; BM25 takes under {max(psg['p95_ms'], sent['p95_ms']):.1f} ms.",
         f"- Shared misses: {shared_gate} answerable questions were refused by the gate for all three systems "

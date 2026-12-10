@@ -134,7 +134,7 @@ What the real model found that EchoLLM could not:
   prompt also offered the refusal phrase, and the model used it to decline
   answerable questions, so the shipped prompt asks only for the markers.
 
-### Held-out check: does the model beat plain search?
+### Held-out check: RAG vs plain search
 
 [`scripts/heldout_comparison.py`](scripts/heldout_comparison.py) asks 44 new
 questions (34 answerable, 10 not in the corpus), written after the pipeline was
@@ -150,7 +150,7 @@ Full report with every question: [docs/benchmarks/heldout-qwen2.5-3b.md](docs/be
 | Median answer length | 50 words | 15 words | 15 words |
 | Latency per question, p95 | 0.4 ms | 0.3 ms | 8.7 s |
 
-RAG wins, but by less than the headline suggests. Most of the gain is retrieval
+RAG scores higher, but by a small margin on a small set. Most of the gain is retrieval
 (hybrid plus reranking finds the right document more often), 10 of the 27 hits
 are the cited-extract fallback rather than model prose, the model's caution cost
 2 answerable questions that BM25 got right, and it is four orders of magnitude
